@@ -3,10 +3,13 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        String[] plates = {"UBA 123A", "UBB 456B", "UBC 789C"};
-        String[] colours = {"white", "yellow", "pink"};
-        double[] pricesPerDay = {130000, 430000, 670000};
-        boolean[] rented = {false, true, false};
+
+        Vehicle[] vehicles = {
+                new Vehicle("UBA 2345", "white", 130000, false),
+                new Vehicle("UBC 234V", "black", 230000, true),
+                new Vehicle("ATR 678G", "pink", 340000, true)
+        };
+
         int choice;
 
 
@@ -20,22 +23,37 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    listVehicles(plates, colours, pricesPerDay);
+                    listVehicles(vehicles);
                     break;
                 case 2:
-                    listFreeVehicles(plates, colours, pricesPerDay, rented);
+                    listFreeVehicles(vehicles);
                     break;
                 case 3:
                     System.out.print("Enter Plate Number: ");
                     String wanted = scanner.nextLine();
-                    int index = findVehicle(plates, wanted);
+                    int index = findVehicle(vehicles, wanted);
 
                     if (index == -1)
                         System.out.println("Not found");
                     else
-                        System.out.println("Found: " + plates[index] + " " + colours[index] + ", " + pricesPerDay[index]);
+                        System.out.println("Found: " + vehicles[index].getPlate() + " " + vehicles[index].getColour() + ", " + vehicles[index].getPricePerDay());
                     break;
+
                 case 4:
+                    System.out.print("Enter Plate Number: ");
+                    String plate = scanner.nextLine();
+                    int found = findVehicle(vehicles, plate);
+
+                    if (found == -1) {
+                        System.out.println("Not found");
+                    } else {
+                        System.out.print("Number of days: ");
+                        int days = scanner.nextInt();
+                        double total = vehicles[found].calculateTotal(days);
+                        System.out.println("Total: " + total);
+                    }
+                    break;
+                case 5:
                     System.out.println("Goodbye");
                     break;
                 default:
@@ -43,7 +61,7 @@ public class Main {
 
 
             }
-        } while (choice != 4);
+        } while (choice != 5);
 
         scanner.close();
     }
@@ -53,26 +71,27 @@ public class Main {
         System.out.println("1. List all vehicles");
         System.out.println("2. List free vehicles");
         System.out.println("3. Find by plate");
-        System.out.println("4. Exit");
+        System.out.println("4. Calculate Price");
+        System.out.println("5. Exit");
     }
 
-    static void listVehicles(String[] plates, String[] colours, double[] pricesPerDay){
+    static void listVehicles(Vehicle[] vehicles){
         System.out.println("All Vehicles");
-        for (int i = 0; i < plates.length; i++) {
-            System.out.println(plates[i] + " " + colours[i] + ", " + pricesPerDay[i]);
+        for (int i = 0; i < vehicles.length; i++) {
+            System.out.println(vehicles[i].getPlate() + " " +  vehicles[i].getColour() + ", " + vehicles[i].getPricePerDay());
         }
     }
 
-    static void listFreeVehicles(String[] plates, String[] colours, double[] pricesPerDay, boolean[] rented){
+    static void listFreeVehicles(Vehicle[] vehicles){
         System.out.println("Vehicles Available");
-        for (int i = 0; i < plates.length; i++) {
-            if (!rented[i])
-                System.out.println(plates[i] + " " + colours[i] + ", " + pricesPerDay[i]);
+        for (int i = 0; i < vehicles.length; i++) {
+            if (!vehicles[i].isRented())
+                System.out.println(vehicles[i].getPlate() + " " + vehicles[i].getColour() + ", " + vehicles[i].getPricePerDay());
         }
     }
-    static int findVehicle(String[] plates, String wanted) {
-        for (int i = 0; i < plates.length; i++){
-            if(plates[i].equalsIgnoreCase(wanted))
+    static int findVehicle(Vehicle[] vehicles, String wanted) {
+        for (int i = 0; i < vehicles.length; i++){
+            if(vehicles[i].getPlate().equalsIgnoreCase(wanted))
             return i;
         }
         return -1;
