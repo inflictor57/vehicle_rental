@@ -1,17 +1,24 @@
 public class Customer {
 
-    private String name;
+    private String firstName;
+    private String lastName;
     private String address;
     private int age;
 
-    public Customer (String name, String address, int age){
-        this.name = name;
+
+
+    public Customer (String firstName, String lastName, String address, int age){
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.address = address;
         this.age = age;
     }
+    public String getLastName() {return lastName;}
 
-    public String getName() {
-        return name;
+    public void setLastName(String lastName) {this.lastName = lastName;}
+
+    public String getFirstName() {
+        return firstName;
     }
 
     public String getAddress() {
@@ -30,7 +37,7 @@ public class Customer {
         this.age = age;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setFirstName(String name) {
+        this.firstName = name;
     }
 }
