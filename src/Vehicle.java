@@ -31,4 +31,9 @@ public class Vehicle {
         int chargedDays = Math.max(days, 1);
         return chargedDays*pricePerDay;
     }
+
+    @Override
+    public String toString(){
+        return plate + " " + colour + ", " + pricePerDay;
+    }
 }
