@@ -10,10 +10,11 @@ public class RentalService {
 
 
 
+
     public void start() {
         int choice;
         do {
-            Main.printMenu();
+            printMenu();
 
             System.out.print("Choose: ");
             choice = scanner.nextInt();
@@ -60,12 +61,22 @@ public class RentalService {
 
             }
         } while (choice != 5);
+
+        scanner.close();
+    }
+    public static void printMenu(){
+        System.out.println("-----------MENU-----------");
+        System.out.println("1. List all vehicles");
+        System.out.println("2. List free vehicles");
+        System.out.println("3. Find by plate");
+        System.out.println("4. Calculate Price");
+        System.out.println("5. Exit");
     }
 
     public void listVehicles(Vehicle[] vehicles){
         System.out.println("All Vehicles");
         for (int i = 0; i < vehicles.length; i++) {
-            System.out.println(vehicles[i].getPlate() + " " +  vehicles[i].getColour() + ", " + vehicles[i].getPricePerDay());
+            System.out.println(vehicles[i]);
         }
     }
 
@@ -73,7 +84,7 @@ public class RentalService {
         System.out.println("Vehicles Available");
         for (int i = 0; i < vehicles.length; i++) {
             if (!vehicles[i].isRented())
-                System.out.println(vehicles[i].getPlate() + " " + vehicles[i].getColour() + ", " + vehicles[i].getPricePerDay());
+                System.out.println(vehicles[i]);
         }
     }
 
