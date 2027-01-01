@@ -1,8 +1,8 @@
 public class Car extends Vehicle{
 private int seats;
 
-    public Car(String plate, String colour, double pricePerDay, boolean rented, int seats) {
-        super(plate, colour, pricePerDay, rented);
+    public Car(String plate, String colour, double pricePerDay, int seats) {
+        super(plate, colour, pricePerDay);
         this.seats = seats;
     }
 
@@ -10,4 +10,14 @@ private int seats;
     public String toString(){
         return "Car: " + super.toString() + ", " + seats + " seats";
      }
+
+    @Override
+    public String getType() {
+        return "Car";
+    }
+
+    @Override
+    public int getLateFeePercent() {
+        return 10;
+    }
 }

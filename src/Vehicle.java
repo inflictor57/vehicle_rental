@@ -1,14 +1,12 @@
-public class Vehicle {
+public abstract class Vehicle {
     private String plate;
     private String colour;
     private double pricePerDay;
-    private boolean rented;
 
-    public Vehicle(String plate, String colour, double pricePerDay, boolean rented) {
+    public Vehicle(String plate, String colour, double pricePerDay) {
         this.plate = plate;
         this.colour = colour;
         this.pricePerDay = pricePerDay;
-        this.rented = rented;
     }
 
     public String getPlate() {
@@ -23,10 +21,6 @@ public class Vehicle {
         return pricePerDay;
     }
 
-    public boolean isRented() {
-        return rented;
-    }
-
     public double calculateTotal(int days) {
         int chargedDays = Math.max(days, 1);
         return chargedDays*pricePerDay;
@@ -36,4 +30,7 @@ public class Vehicle {
     public String toString(){
         return plate + " " + colour + ", " + pricePerDay;
     }
+
+    public abstract String getType();
+    public abstract int getLateFeePercent();
 }
