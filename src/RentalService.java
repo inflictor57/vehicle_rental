@@ -3,11 +3,16 @@ import java.util.Scanner;
 
 public class RentalService {
     private Vehicle[] vehicles;
-    private Scanner scanner = new Scanner(System.in);
 
-    public RentalService(Vehicle[] vehicles) {
+    public RentalService(Vehicle[] vehicles, DiscountPolicy discountPolicy) {
         this.vehicles = vehicles;
+        this.discountPolicy = discountPolicy;
     }
+
+    private Scanner scanner = new Scanner(System.in);
+    private DiscountPolicy discountPolicy;
+
+
 
     private Rental[] rentals = new Rental[100];
     private int rentalCount = 0;
@@ -123,7 +128,7 @@ public class RentalService {
                             System.out.print("Return date: ");
                             LocalDate returned = LocalDate.parse(scanner.nextLine());
                             rental.setReturnDate(returned);
-                            System.out.println("Total: " + rental.calculateTotal(returned));
+                            System.out.println("Total: " + rental.calculateTotal(returned, discountPolicy));
                         }
                     }
                     break;

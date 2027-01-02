@@ -6,7 +6,7 @@ public class Main {
                 new Motorcycle("UBC 234V", "black", 230000, 150),
                 new Truck("ATR 678G", "pink", 340000, 3000)
         };
-        var service = new RentalService(vehicles);
+        var service = new RentalService(vehicles, new LongRentalDiscount());
         service.start();
     }
 

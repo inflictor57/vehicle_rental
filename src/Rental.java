@@ -16,14 +16,15 @@ public class Rental {
     private LocalDate dueDate;
     private LocalDate returnDate;
 
-    public double calculateTotal(LocalDate returnDate){
+    public double calculateTotal(LocalDate returnDate, DiscountPolicy discountPolicy){
         long normalDays = Math.max(ChronoUnit.DAYS.between(startDate, dueDate), 1);
         long lateDays = Math.max(ChronoUnit.DAYS.between(dueDate, returnDate), 0);
-
         double percent = vehicle.getLateFeePercent();
         double price = vehicle.getPricePerDay();
+        double normalCost = discountPolicy.apply(normalDays, normalDays * price);
+        double lateCost = lateDays * price * (1 + percent/100);
+        return normalCost + lateCost;
 
-        return normalDays * price + lateDays * price * (1 + percent/100);
     }
 
     public Vehicle getVehicle() {
